@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MMA Combat Arena</title>
+    <style>
+        body { background: #1a1a1a; color: white; font-family: sans-serif; text-align: center; }
+        #game-box { border: 2px solid #ed1c24; padding: 20px; width: 400px; margin: 50px auto; }
+        .hp-bar { height: 20px; background: red; width: 100%; margin: 10px 0; transition: 0.3s; }
+        button { padding: 10px; margin: 5px; cursor: pointer; background: #ed1c24; color: white; border: none; font-weight: bold; }
+        button:hover { background: white; color: black; }
+        #log { font-size: 0.9em; color: #aaa; height: 100px; overflow-y: auto; }
+    </style>
+</head>
+<body>
+    <h1>🥊 MMA Combat Arena</h1>
+    <div id="game-box">
+        <div id="p1-area">
+            <h3>Player (Muay Thai)</h3>
+            <div id="p1-hp-bar" class="hp-bar"></div>
+        </div>
+        <div id="p2-area">
+            <h3>Opponent (Wrestling)</h3>
+            <div id="p2-hp-bar" class="hp-bar"></div>
+        </div>
+        <div id="controls">
+            <button onclick="attack('Strike', 15)">🔥 Strike (Pro: High DMG)</button>
+            <button onclick="attack('Takedown', 10)">🤼 Takedown (Pro: Steady)</button>
+        </div>
+        <div id="log">Fight Start! Choose your move.</div>
+    </div>
+
+    <script>
+        let p1HP = 100, p2HP = 100;
+        function attack(type, power) {
+            if (p1HP <= 0 || p2HP <= 0) return;
+            let dmg = Math.floor(Math.random() * power) + 5;
+            p2HP -= dmg;
+            document.getElementById('p2-hp-bar').style.width = Math.max(0, p2HP) + "%";
+            updateLog(`You used ${type} for ${dmg} damage!`);
+            
+            if (p2HP > 0) setTimeout(opponentTurn, 1000);
+            else updateLog("🏆 YOU WIN! KO!");
+        }
+
+        function opponentTurn() {
+            let dmg = Math.floor(Math.random() * 12) + 3;
+            p1HP -= dmg;
+            document.getElementById('p1-hp-bar').style.width = Math.max(0, p1HP) + "%";
+            updateLog(`Opponent wrestles you for ${dmg} damage!`);
+            if (p1HP <= 0) updateLog("❌ YOU LOST! TKO...");
+        }
+
+        function updateLog(msg) {
+            let log = document.getElementById('log');
+            log.innerHTML = msg + "<br>" + log.innerHTML;
+        }
+    </script>
+</body>
+</html>
